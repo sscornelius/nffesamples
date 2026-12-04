@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ftc:FATCA_OECD xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:iso="urn:oecd:ties:isofatcatypes:v1" xmlns:ftc="urn:oecd:ties:fatca:v2" xmlns:stf="urn:oecd:ties:stf:v4" xmlns:sfa="urn:oecd:ties:stffatcatypes:v2" version="2.0" xsi:schemaLocation="urn:oecd:ties:fatca:v2 FatcaXML_v2.0.xsd">
+	<!-- Example of Passive NFFE Account Holder -->
+	<ftc:MessageSpec>
+		<sfa:SendingCompanyIN>000000.00000.TA.214</sfa:SendingCompanyIN>
+		<sfa:TransmittingCountry>CA</sfa:TransmittingCountry>
+		<sfa:ReceivingCountry>US</sfa:ReceivingCountry>
+		<sfa:MessageType>FATCA</sfa:MessageType>
+		<sfa:Warning>Warning Text</sfa:Warning>
+		<sfa:MessageRefId>ZE55E33F-D27D-4380-AB6D-0949F8A3F8F0</sfa:MessageRefId>
+		<sfa:ReportingPeriod>2016-12-31</sfa:ReportingPeriod>
+		<sfa:Timestamp>2017-12-14T10:10:52.0</sfa:Timestamp>
+	</ftc:MessageSpec>
+	<ftc:FATCA>
+		<ftc:ReportingFI>
+			<sfa:ResCountryCode>CA</sfa:ResCountryCode>
+			<sfa:TIN issuedBy="US">A27YZW.99999.SL.214</sfa:TIN>
+			<sfa:Name>FI Legal Name</sfa:Name>
+			<sfa:Address>
+				<sfa:CountryCode>CA</sfa:CountryCode>
+				<sfa:AddressFree>FI Address Text</sfa:AddressFree>
+			</sfa:Address>
+			<!--FATCA602: RDC FFI-->
+			<ftc:FilerCategory>FATCA602</ftc:FilerCategory>
+			<ftc:DocSpec>
+				<ftc:DocTypeIndic>FATCA11</ftc:DocTypeIndic>
+				<ftc:DocRefId>A27YZW.99999.SL.214.XY81B3A6-9251-428C-84D8-026899A7AE18</ftc:DocRefId>
+			</ftc:DocSpec>
+		</ftc:ReportingFI>
+		<ftc:ReportingGroup>
+			<ftc:AccountReport>
+				<ftc:DocSpec>
+					<ftc:DocTypeIndic>FATCA11</ftc:DocTypeIndic>
+					<ftc:DocRefId>A27YZW.99999.SL.214.AAAC4531-B27A-47F9-9A91-DD4CB6C8B764</ftc:DocRefId>
+				</ftc:DocSpec>
+				<ftc:AccountNumber>123456789</ftc:AccountNumber>
+				<ftc:AccountHolder>
+					<ftc:Organisation>
+						<sfa:TIN>000000000</sfa:TIN>
+						<sfa:Name>Passive NFFE Legal Name</sfa:Name>
+						<sfa:Address>
+							<sfa:CountryCode>CA</sfa:CountryCode>
+							<sfa:AddressFree>Address of Passive NFFE </sfa:AddressFree>
+						</sfa:Address>
+					</ftc:Organisation>
+					<!--FATCA102: Passive NFFE with substantial US owners (or controlling persons under an applicable IGA)-->
+					<ftc:AcctHolderType>FATCA102</ftc:AcctHolderType>
+				</ftc:AccountHolder>
+				<ftc:SubstantialOwner>
+					<ftc:Individual>
+						<sfa:TIN issuedBy="US">US TIN of Substantial Owner (Individual)</sfa:TIN>
+						<sfa:Name>
+							<sfa:FirstName>First Name of Substantial Owner (Individual)</sfa:FirstName>
+							<sfa:LastName>Last Name of Substantial Owner (Individual)</sfa:LastName>
+						</sfa:Name>
+						<sfa:Address>
+							<sfa:CountryCode>US</sfa:CountryCode>
+							<sfa:AddressFree>Address of Substantial Owner (Individual)</sfa:AddressFree>
+						</sfa:Address>
+					</ftc:Individual>
+				</ftc:SubstantialOwner>
+				<ftc:AccountBalance currCode="USD">100000</ftc:AccountBalance>
+				<ftc:Payment>
+					<ftc:Type>FATCA502</ftc:Type>
+					<ftc:PaymentAmnt currCode="USD">2000</ftc:PaymentAmnt>
+				</ftc:Payment>
+			</ftc:AccountReport>
+		</ftc:ReportingGroup>
+	</ftc:FATCA>
+</ftc:FATCA_OECD>
